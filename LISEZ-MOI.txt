@@ -1,0 +1,33 @@
+SACKO ELEVAGE - PROJET INSTALLATEUR WINDOWS
+===========================================
+
+CE QUI EST FOURNI
+- Application de bureau Electron.
+- Base SQLite chiffrée au repos avec le mécanisme de chiffrement du système via Electron safeStorage (DPAPI sous Windows).
+- Mot de passe administrateur créé au premier lancement (aucun mot de passe universel intégré).
+- Hachage du mot de passe avec scrypt et comparaison en temps constant.
+- Gestion des produits, prix, stocks, promotions, commandes et paramètres.
+- Sauvegarde chiffrée de la base dans Documents.
+- Installateur NSIS x64 avec raccourcis Bureau et menu Démarrer.
+
+PARAMETRES INITIAUX
+Entreprise : SACKO ELEVAGE
+Capacité : 100 poulets
+Mode de vente : retrait à la ferme uniquement
+WhatsApp : +223 66 78 83 57
+Monnaie : FCFA
+
+CONSTRUIRE LE FICHIER EXE SUR WINDOWS
+1. Installer Node.js LTS 64 bits depuis https://nodejs.org.
+2. Extraire ce dossier sur un PC Windows 10/11 64 bits.
+3. Être connecté à Internet pour télécharger Electron et les dépendances.
+4. Double-cliquer sur INSTALLER_WINDOWS.bat.
+5. Après compilation, récupérer SACKO ELEVAGE Setup 1.0.0.exe dans le dossier dist.
+6. Exécuter le Setup pour installer l'application.
+
+SECURITE ET LIMITES
+- La base SQLite est chiffrée avec Electron safeStorage. Sous Windows, la protection dépend du compte Windows et de DPAPI : le fichier de base copié seul ne peut normalement pas être déchiffré sur un autre compte/machine.
+- Conservez le même compte Windows et faites des sauvegardes chiffrées régulières. Une réinstallation Windows ou un changement de compte peut rendre la base irrécupérable si aucune sauvegarde exploitable n'existe.
+- Cette version est prévue pour un poste Windows local. Elle ne synchronise pas plusieurs ordinateurs et n'offre pas de portail administrateur à distance. Pour une gestion multi-appareils, il faudra un serveur/API hébergé avec authentification et base de données distante.
+- Les commandes WhatsApp sont préparées puis ouvertes dans le navigateur. WhatsApp doit être configuré sur l'appareil.
+- Avant distribution publique, faire tester l'installateur sur Windows Defender/SmartScreen et signer le programme avec un certificat de signature de code si nécessaire.
