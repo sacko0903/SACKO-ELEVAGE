@@ -1,15 +1,17 @@
 {
   "name": "sacko-elevage",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Application de gestion et de vente de poulets de chair - SACKO ELEVAGE",
   "main": "main.js",
   "author": "SACKO ELEVAGE",
   "license": "UNLICENSED",
   "scripts": {
     "start": "electron .",
-    "dist:win": "electron-builder --win nsis --x64"
+    "dist:win": "electron-builder --win nsis --x64",
+    "release:win": "electron-builder --win nsis --x64 --publish always"
   },
   "dependencies": {
+    "electron-updater": "^6.8.11",
     "sql.js": "^1.13.0"
   },
   "devDependencies": {
@@ -23,12 +25,12 @@
     "directories": {
       "output": "dist"
     },
-    "files": [
-      "main.js",
-      "preload.js",
-      "index.html",
-      "package.json",
-      "node_modules/sql.js/**/*"
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "sacko0903",
+        "repo": "SACKO-ELEVAGE"
+      }
     ],
     "win": {
       "target": [
